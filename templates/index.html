@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>TaskSync PWA</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#3b82f6">
+</head>
+<body class="bg-gray-100 p-8">
+
+<h1 class="text-3xl font-bold mb-4">TaskSync PWA</h1>
+
+<input id="taskInput" class="border p-2 mr-2" placeholder="Nueva tarea">
+<button onclick="addTask()" class="bg-blue-500 text-white px-4 py-2 rounded">Agregar</button>
+
+<ul id="taskList" class="mt-4">
+  {{range .}}
+    <li class="bg-white p-2 mb-2 shadow">{{.Name}}</li>
+  {{end}}
+</ul>
+
+<script src="/static/app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js')
+    .then(() => console.log('Service Worker registrado'));
+}
+</script>
+
+</body>
+</html>
